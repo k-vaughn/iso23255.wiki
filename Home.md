@@ -4,6 +4,7 @@ Welcome to our development wiki page. Information on this site is used for shari
 
 ## Meeting 1
 _6 June 2018_
+
 The group tentatively decided that the report should include an analysis of the following Facility Layers for distributing data:
 1. Null (custom messages)
 2. SOAP
@@ -19,10 +20,12 @@ The group determined that we needed to identify specific use cases for the analy
 
 ## Meeting 2
 _20 June 2018_
+
 The group agreed that each Facility Layer technology should also be characterized as to what patents might apply and how flexible it would be to customize into our environment (e.g., how complex would it be to add support for IEEE 1609.2 certificates?)
 
 ## Meeting 3
 _3 July 2018_
+
 The following use cases were proposed for analysis
 **C-ITS**
 Back of Queue
