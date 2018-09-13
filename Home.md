@@ -1,4 +1,4 @@
-# ISO 23255 _Intelligent transport systems -- Architecture -- Applicability of data distribution technologies within ITS_
+# Applicability of data distribution technologies within ITS_
 
 Welcome to our development wiki page. Information on this site is used for sharing background information and thoughts during development. It may be used as an easy way to share the initial drafts of ideas for the document, but does not necessarily reflect the final approved TR.
 
