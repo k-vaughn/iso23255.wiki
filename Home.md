@@ -34,14 +34,108 @@ The first of these principles is embodied in the CALM set of standards developed
 ## Summary of needs
 # Technologies considered (Map technologies to characteristics - TL)
 Text for this section likely to be based on “Industrial Internet of Things Volume G5; Connectivity Framework”
+
+
 ## Approach
+There are a significant number of information exchanges with most combinations of flow characteristics. This suggests that first and foremost, any data distribution technology should be flexible in its ability to satisfy these requirements. There are a few individual requirements that, since they appear relatively infrequently, would not seem to be as critical:
+
+- Ultralow latency
+- Reversible pseudonymity
+
+Secondly, any flow that is by nature a transactional data exchange is likely better suited to a client-server transaction-based information exchange rather than any sort of publish-subscribe. Most of those types of information flows are low bandwidth, tend toward higher confidentiality and integrity requirements. Removing those from the list of information flows does not demonstrably change the analysis however. Any chosen DDS technology should be able to support all variations of the strawman technical requirements noted above.
+In addition, we should ask a few other questions about the technology. 
+
+- How mature is it? 
+- On what platforms is it available? 
+- How many suppliers on each platform?
+- Does it require a separate registration/discovery service for data and providers? If yes, how does the architecture of that service impact deployment? If yes, does the registration service allow subscription by meta-data including time start/stop, geographic location, type of source?
+- Does it require any particular lower layer protocols?
+- Does it support IP-multicast?
+- Does it work with existing ITS security mechanisms, including requirements for crypto-operations to be performed in an HSM?
+- Are there any independent performance-based analyses available that demonstrate the performance, scalability, installation and maintenance challenges related to using this technology?
+- What impacts does this technology have on other services operating on the device on which it is installed? 
+This last question may be the most impactful. What kinds of impacts might there be? Technology updates, installation procedures, licensing requirements and resource consumption are all possible. 
+
+### Architectural Topology 
+Lastly, we should note that there are two basic architectural mechanisms for publish-subscribe architectures, and these use resources in different ways:
+
+1. Source-as-publisher: the source device is both data source and data publisher. This implies requirements on the device: it must manage subscriptions and it must provide the physical communications mechanism for satisfying subscriptions. This suggests a peer-to-peer relationship between all participants; however, since a subscriber may be a publisher, a client-server model may be constructed if data sources limit subscriptions. 
+![Source as Publisher](../SourceAsPub.png)
+
+2. 2.	Source-as-provider: the source device is data source only. This requires that another device serve as publisher, and that the source device have a physical communications mechanism that can reach the publisher. 
+![Source as Provider](../SourceAsProvider.png)
+
+It is likely that both of these models will be advantageous for different types of information flow triples. Ideally both approaches are viable and the decision on which approach to use will depend on the type of data provided and its intended use. While a given standard may support both peer-to-peer and client-server architectures as described under (1) above, it is likely that any compliant implementation of (1) is significantly more complex than an implementation of (2), suggesting that if nothing else, approach (2) suggests a smaller footprint on data sources.
+Additionally, the publish-subscribe architecture may affect, and be affected by, the network topology over which communicating systems are deployed
+Might we define criteria that help us determine this?
+
+- Impact of the publication on resources can be considered constrained by the availability of bandwidth and other resources necessary to satisfy publication
+- What are the characteristics of data that suggest it would be a better candidate for one approach versus the other?
+- What are the anticipated characteristics of data usage that suggest on approach versus another?
+
+### Summary of Criteria
+Architectural Topology
+Maturity (Document link)
+Known Deployments
+Platform Availability
+Suppliers (number, size, maturity)
+Registration and Discovery Support
+Protocol Dependencies
+Multicast Support
+Support for ITS Security Mechanisms
+Support for other Security Mechanisms
+Performance-based Analysis Reference
+Device Deployment Impacts
+Impact on Network Topology
+Suitability to Particular Types of Informaiton Exchange
+Desireable, Undesireable Usage Scenarios
+
+
 ## AMQP
+|Characteristic|Value|
+|------------|------------|
+|Architectural Topology	|     |
+|Maturity (Document link)| Developed by the OASIS open standards consortium, Version 1.0 published in 2014 as ISO/IEC 19464.|
+|Known Deployments | Microsoft Windows Azure Service Bus, IBM Mqlight, JPMorgan, Red Hat’s Cloud services |
+|Platform Availability | AMQP exists as a plugin to JMS, and so is available on any platform with a Java Runtime Engine. |
+|Suppliers (number, size, maturity) | There are numerous commercial implementations. Apache, IIT Software, JORAM. |
+|Registration and Discovery Support | |
+|Protocol Dependencies | |
+|Multicast Support | |
+|Support for ITS Security Mechanisms | |
+|Support for other Security Mechanisms | |
+|Performance-based Analysis Reference | |
+|Device Deployment Impacts | |
+|Impact on Network Topology | |
+|Suitability to Particular Types of Informaiton Exchange	 | |
+|Desireable, Undesireable Usage Scenarios | |
+
 ## Apache Kafka
 ## ISO 17429
 ## MQTT 	(SAK)
 ## Null
 ## OMG DDS
 ## SNMP
+Not a publish-subscribe technology, but a high level protocol used to change or retrieve data.
+|Characteristic|Value|
+|--------------|-----|
+|Architectural Topology	Point-to-Point|
+|Maturity (Document link)|Extremely mature. Most modern version is SNMPv3, defined in IETF RFC 3411-3418|
+|Known Deployments|Cisco IOS; earlier versions dominate the network device market|
+|Platform Availability|Available on a wide variety of platforms off the shelf|
+|Suppliers (number, size, maturity)|Available on a wide variety of platforms off the shelf|
+|Registration and Discovery Support|Defines data in a Management Information Base(MIB). The effort to define this data |is similar to many other formats. Both the information requestor and data provider must have the same information for the relevant item.|
+|Protocol Dependencies|TCP/IP or UDP/IP|
+|Multicast Support||
+|Support for ITS Security Mechanisms|SNMPv1 can operate over TLS, though this is secure only if TLS is terminated inside the device. Any version of SNMP should operate over a secure session as proposed in ISO 21177|
+|Support for other Security Mechanisms|SNMPv3 provides encryption (using MD5 or DES), integrity protection and message authentication (using MD5, SHA and keyed algorithms) natively|
+|Performance-based Analysis Reference||
+|Device Deployment Impacts||
+|Impact on Network Topology||
+|Suitability to Particular Types of Informaiton Exchange||
+|Desireable, Undesireable Usage Scenarios||
+
+
 See “SNMP_Analysis.docx” as input
 ## SOAP
 ## WebSub
