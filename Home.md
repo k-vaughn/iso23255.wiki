@@ -60,10 +60,10 @@ This last question may be the most impactful. What kinds of impacts might there 
 Lastly, we should note that there are two basic architectural mechanisms for publish-subscribe architectures, and these use resources in different ways:
 
 1. Source-as-publisher: the source device is both data source and data publisher. This implies requirements on the device: it must manage subscriptions and it must provide the physical communications mechanism for satisfying subscriptions. This suggests a peer-to-peer relationship between all participants; however, since a subscriber may be a publisher, a client-server model may be constructed if data sources limit subscriptions. 
-![Source as Publisher](../SourceAsPub.png)
+![Source as Publisher](../raw/master/draft_content/SourceAsPub.png)
 
 2. 2.	Source-as-provider: the source device is data source only. This requires that another device serve as publisher, and that the source device have a physical communications mechanism that can reach the publisher. 
-![Source as Provider](../SourceAsProvider.png)
+![Source as Provider](../raw/master/draft_content/SourceAsProvider.png)
 
 It is likely that both of these models will be advantageous for different types of information flow triples. Ideally both approaches are viable and the decision on which approach to use will depend on the type of data provided and its intended use. While a given standard may support both peer-to-peer and client-server architectures as described under (1) above, it is likely that any compliant implementation of (1) is significantly more complex than an implementation of (2), suggesting that if nothing else, approach (2) suggests a smaller footprint on data sources.
 Additionally, the publish-subscribe architecture may affect, and be affected by, the network topology over which communicating systems are deployed
