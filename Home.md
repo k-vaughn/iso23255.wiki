@@ -117,8 +117,9 @@ Desireable, Undesireable Usage Scenarios
 ## OMG DDS
 ## SNMP
 Not a publish-subscribe technology, but a high level protocol used to change or retrieve data.
-|Characteristic|Value|
-|--------------|-----|
+
+| Characteristic | Value |
+|----------------|-------|
 |Architectural Topology	Point-to-Point|
 |Maturity (Document link)|Extremely mature. Most modern version is SNMPv3, defined in IETF RFC 3411-3418|
 |Known Deployments|Cisco IOS; earlier versions dominate the network device market|
