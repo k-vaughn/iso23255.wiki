@@ -112,7 +112,49 @@ Desireable, Undesireable Usage Scenarios
 
 ## Apache Kafka
 ## ISO 17429
-## MQTT 	(SAK)
+## MQTT
+| Characteristic | Value |
+|----------------|-------|
+|Architectural Topology	|MQTT is designed to be a lightweight, simple, publish/subscribe message delivery protocol imposing as little performance impact on clients as possible. As such it uses a Hub and Spoke design with the ‘Hub’ responsible for client subscription tracking and message distribution.
+
+Its primary use case appears to be in “The Internet of Things”, a platform where multiple low power devices and sensors collect and share information toward multiple goals and objectives.
+
+The architecture could be shaped to support the geographical and jurisdictional boundaries of Road/Transport Authorities. Acknowledgement and support of jurisdictional boundaries is an important architectural characteristic toward acceptance and adoption.|
+|Maturity (Document link)|MQTT was created in 1999 by two engineers — Andy Stanford-Clark (IBM) and Arlen Nipper (Eurotech). MQTT Version 3.1.1 was made an OASIS standard in 2014, and appears in ISO under ISO/IEC 20922:2016.|
+|Known Deployments|Microsoft Azure IoT hub, Amazon IoT, Google Cloud IoT Core, IBM IoT Connected Vehicle Insights. Samsung’s ARTIK Cloud and many more. 
+50 Million+ device case study using AWS’s IoT platform - https://c3iot.ai/customers/enel-largest-production-deployment/
+IECC Scalable (Rail signal controller platform, Edinburgh) – 
+https://www.globalrailwayreview.com/news/19415/deltarail-completes-pioneering-edinburgh-signalling-control-installation/
+The US Department of Homeland Security’s Next Generation First Responder Apex Program - https://www.dhs.gov/sites/default/files/publications/998_NGFR-Integration-Handbook_Version-3.0_Part02_180621-508.pdf
+Appears as a distribution mechanism for GeoTile information under the C-MOBILE project - D3.3 Low-level implementation ready architecture  (Section 4.2.6.1)|
+|Platform Availability|MQTT has opensource implementations such as Eclipse Mosquitto, has a number of proprietary ‘enterprise platforms’ such as HiveMQ, it is also available on the major IoT cloud platforms in various forms, see Known Deployments above.|
+|Suppliers (number, size, maturity)|Supported by multiple suppliers depending on deployment, including:
+CISCO 
+IBM
+Microsoft
+Amazon
+Google
+…
+|
+|Registration and Discovery Support|The protocol requires participating clients to be preconfigured with the broker’s (the hub in the hub n’ spoke design) connection details.|
+|Protocol Dependencies|TCP (or UDP in the case of MQTT-SN)|
+|Multicast Support|No support for multicast.|
+|Support for ITS Security Mechanisms|As the protocol offers an open framework for message communications, the protocol is able to deliver any message, including signed ETSI, ISO or IEEE C-ITS messages.|
+|Support for other Security Mechanisms|Uses SSL/TLS where confidentiality is required. Allows publishing and subscribing to be restricted where required.|
+|Performance-based Analysis Reference|http://www.scalagent.com/IMG/pdf/Benchmark_MQTT_servers-v1-1.pdf|
+|Device Deployment Impacts|Impact dependent on client implementation, however, designed for devices with limited resources (IoT).|
+|Impact on Network Topology|Introduces peer-broker-peer network communications. Does not preclude co-existence with peer-to-peer short range radio communications.|
+|Suitability to Particular Types of Informaiton Exchange|Suitable for small, fast message exchanges. (Although a single MQTT payload can be in excess of 500MB)|
+|Desireable, Undesireable Usage Scenarios|•	IoT communications to/from C-ITS equipment
+•	Transport jurisdiction communications (such as road hazard information) to/from C-ITS equipment
+•	Transport jurisdiction station configuration, such as legislated radio frequency, or mandated application/use case installation or parameterisation.
+•	GeoTiling
+•	Service announcements
+•	Allows for Jurisdictional handovers to occur by changing brokers
+•	Open data payload and on-the-fly topic creation enables new applications and data schemas without redesign.
+•	Undesirable for peer-peer communication scenarios
+|
+
 ## Null
 ## OMG DDS
 ## SNMP
@@ -120,7 +162,7 @@ Not a publish-subscribe technology, but a high level protocol used to change or 
 
 | Characteristic | Value |
 |----------------|-------|
-|Architectural Topology	Point-to-Point|
+|Architectural Topology	| Point-to-Point|
 |Maturity (Document link)|Extremely mature. Most modern version is SNMPv3, defined in IETF RFC 3411-3418|
 |Known Deployments|Cisco IOS; earlier versions dominate the network device market|
 |Platform Availability|Available on a wide variety of platforms off the shelf|
