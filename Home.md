@@ -1,15 +1,14 @@
 # Applicability of data distribution technologies within ITS_
 
-Welcome to our development wiki page. Information on this site is used for sharing background information and thoughts during development. It may be used as an easy way to share the initial drafts of ideas for the document, but does not necessarily reflect the final approved TR.
+Welcome to our development wiki page. Information on this site is used for sharing inputs from participants. The presentation follows the general outline that the WG adopted, but the information contained herein is raw and has not been reviewed. This site is intended to be used as an easy way to share the initial drafts of ideas for the document but does not reflect the consensus of the WG.
 
-Current outline
 # Introduction (Executive Summary)
 # Scope
 # Normative references
 # Terms and definitions
 # Symbols and abbreviations
 # Transitioning from traditional to cooperative thinking
-## General  (DR – 1 week)
+## General
 Over the last several years, appreciation has grown for the fact that some of the information acquired and exchanged between entities when implementing a specific ITS service has potential value outside that service domain.  The challenges inherent in attempting to address this issue are two-fold.  First, information has value and often those involved in the acquisition attempt to retain ownership of and control over such information.  Secondly, assuming the information could be made available from the source, the technical challenge of getting the information to the right places at the right times arises.  In this technical report, the later issue is addressed, leaving the former to regulatory entities and other stakeholders in the ITS community.
 
 ## Traditional view (DR)
@@ -21,7 +20,7 @@ A key technical characteristic of such “hub and spoke” silo implementations 
 ### Should include views from HARTS (www.htg7.org)
 
 
-## Cooperative view (DR)
+## Cooperative view
 Should include a view developed by Mark Carrier
  More recently, service providers and system integrators have been realizing that implementing services in silos has the very unfortunate consequence of an increased complexity and cost of implementation over that which could be achieved by cooperating and sharing information across service domains. Implementation of N GPS and wireless communication modules to implement N ITS services that require vehicle location simply does not make economic or practical sense.  Implementation of a silo emergency call service (e.g. eCall) that uses a cellular modem makes no sense in a system where similar cellular modems are deployed for a variety of other services such a route planning and guidance. Similarly, the sending of information (e.g. “probe data”) multiple times over the same communication interface to different entities to implement a number of different services that need the same information is inefficient and costly.   The challenge these service providers and system integrators face is how to overcome these inefficiencies for the benefit of each other.  They need to learn to cooperate!
 
@@ -32,8 +31,8 @@ Given that the concept of implementing services in silos is the source of the pr
 The first of these principles is embodied in the CALM set of standards developed by TC204 WG16 over the last two decades.  The second of these principles is embodied in the various data distribution technologies that have been developed, standardized and deployed over the last two decades, and the third of these principles is undergoing a similar development path at the present time.  The changes are the essential ingredients in implementing ITS in a manner in which the focus is on sharing of information between services and optimization of the value of that information.  The change is from a peer-to-peer communication oriented thinking where applications communicate amongst themselves, to data-centric thinking where applications interact with data, not other applications.    
 
 ## Summary of needs
-# Technologies considered (Map technologies to characteristics - TL)
-Text for this section likely to be based on “Industrial Internet of Things Volume G5; Connectivity Framework”
+# Technologies considered 
+Text for this section has been based on “Industrial Internet of Things Volume G5; Connectivity Framework”
 
 
 ## Approach
@@ -158,8 +157,8 @@ Not a publish-subscribe technology, but a high-level protocol used to change or 
 See “SNMP_Analysis.docx” as input
 ## SOAP
 ## WebSub
-## Technology n (perhaps other technologies identified in the reference reports)
-## n+1 Summary
+## Technology n+1 (i.e., additional technologies identified)
+## Summary
 # Recommendations/Findings
 # Annex A Example applications of technologies  (MB to start on)
 ## General
